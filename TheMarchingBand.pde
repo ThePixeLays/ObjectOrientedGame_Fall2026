@@ -21,6 +21,7 @@ void draw () {
   
   firstOne.display();
   firstOne.move();
+  firstOne.randomizeMove();
   
 }
 
@@ -50,4 +51,8 @@ void makeDude () {
   fill(0);
   ellipse (280, 193, 3, 10);
   ellipse (280, 207, 3, 10);
+}
+
+void mousePressed () {
+  firstOne.isOnFire = !firstOne.isOnFire;
 }
