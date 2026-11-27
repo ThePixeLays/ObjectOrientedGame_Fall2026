@@ -19,9 +19,9 @@ void setup () {
     for (int Loop2 = 0; Loop2 < 10; Loop2++) {
       entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
       totalBandMembersAdded += 1;
-      addX += 25;
+      addX -= 35;
     }
-    addY += 25;
+    addY += 40;
     addX = 0;
   }
 

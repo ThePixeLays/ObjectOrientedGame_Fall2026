@@ -20,7 +20,7 @@ class BandMember {
       fill(0, 0, 255);
     }
     noStroke();
-    ellipse (pos.x, pos.y, 20, 20);
+    ellipse (pos.x, pos.y, 22, 22);
   }
 
   void move () {
