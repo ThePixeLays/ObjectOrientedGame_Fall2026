@@ -34,12 +34,12 @@ void makeDude () {
   fill(255);
 
   //trench coat
-  ellipse (300, 200, 38, 53);
+  ellipse (300, 200, 33, 48);
   //Head
-  ellipse (290, 200, 35, 40);
+  ellipse (290, 200, 30, 35);
   //Shades
   strokeWeight(4);
-  ellipse (278, 193, 8, 12);
-  ellipse (278, 207, 8, 12);
-  //ellipse ();
+  fill(0);
+  ellipse (280, 193, 3, 10);
+  ellipse (280, 207, 3, 10);
 }
