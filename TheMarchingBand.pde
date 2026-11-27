@@ -4,37 +4,52 @@ Programming 1
  Nathan Khuu
  */
 
-BandMember firstOne;
+BandMember [] entireBand = new BandMember [50];
 
 void setup () {
   size (400, 400);
   frameRate(60);
   rectMode(CENTER);
+  ellipseMode(CENTER);
+  
+  float addX = 0, addY = 0;
+  int totalBandMembersAdded = 0;
+  //First loop for Y, second Loop for X
+  for (int Loop = 0; Loop < 5; Loop++) {
+    for (int Loop2 = 0; Loop2 < 10; Loop2++) {
+      entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
+      totalBandMembersAdded += 1;
+      addX += 25;
+    }
+    addY += 25;
+    addX = 0;
+  }
 
-  firstOne = new BandMember (100, 200);
 }
 
 void draw () {
   background(255);
   makeBackground ();
   makeDude ();
-
-  firstOne.display();
+  
+  for (int Loop = 0; Loop < entireBand.length; Loop++) {
+  entireBand[Loop].display();
   if (frameCount % 5 == 0) {
-    firstOne.move();
+    entireBand[Loop].move();
   }
 
-
-  if ((firstOne.isOnFire == true) && (firstOne.moveHasBeenRandomized == false)) {
-    firstOne.randomizeMove();
-    firstOne.moveHasBeenRandomized = true;
+  if ((entireBand[Loop].isOnFire == true) && (entireBand[Loop].moveHasBeenRandomized == false)) {
+    entireBand[Loop].randomizeMove();
+    entireBand[Loop].moveHasBeenRandomized = true;
   }
 
-  if (firstOne.isOnFire == true) {
+  if (entireBand[Loop].isOnFire == true) {
     if (frameCount % 10 == 0) {
-      firstOne.addAccel();
+      entireBand[Loop].addAccel();
     }
   }
+  }
+
 }
 
 void makeBackground () {
@@ -66,5 +81,8 @@ void makeDude () {
 }
 
 void mousePressed () {
-  firstOne.isOnFire = !firstOne.isOnFire;
+  for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
+  }
+  
 }

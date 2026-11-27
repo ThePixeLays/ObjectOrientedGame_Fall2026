@@ -17,10 +17,10 @@ class BandMember {
     if (isOnFire) {
       fill (255, 0, 0);
     } else {
-      fill(0, 0255);
+      fill(0, 0, 255);
     }
     noStroke();
-    ellipse (pos.x, pos.y, 12, 12);
+    ellipse (pos.x, pos.y, 20, 20);
   }
 
   void move () {
