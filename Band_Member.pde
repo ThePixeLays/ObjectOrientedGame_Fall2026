@@ -1,15 +1,16 @@
 class BandMember {
 
   PVector pos, velo, accel;
-  boolean isOnFire;
+  boolean isOnFire, moveHasBeenRandomized;
 
   BandMember (float tempX, float tempY) {
     pos = new PVector (tempX, tempY);
     velo = new PVector (1, 0);
-    accel = new PVector (random (-0.3, 0.3), random (-0.3, 0.3));
+    accel = new PVector (random (-0.2, 0.2), random (-0.2, 0.2));
     //Temp accel stuff
 
     isOnFire = false;
+    moveHasBeenRandomized = false;
   }
 
   void display () {
@@ -32,9 +33,7 @@ class BandMember {
   }
 
   void randomizeMove () {
-    if (isOnFire) {
-      velo.x = random (-3, 3);
-      velo.y = random (-3, 3);
-    }
+    velo.x = random (-2, 2);
+    velo.y = random (-2, 2);
   }
 }

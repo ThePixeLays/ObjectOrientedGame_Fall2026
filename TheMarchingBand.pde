@@ -3,26 +3,38 @@ Programming 1
  Object Oriented Game: The Marching Band
  Nathan Khuu
  */
- 
- BandMember firstOne;
+
+BandMember firstOne;
 
 void setup () {
   size (400, 400);
   frameRate(60);
   rectMode(CENTER);
-  
-  firstOne = new BandMember (100,200);
+
+  firstOne = new BandMember (100, 200);
 }
 
 void draw () {
   background(255);
   makeBackground ();
   makeDude ();
-  
+
   firstOne.display();
-  firstOne.move();
-  firstOne.randomizeMove();
-  
+  if (frameCount % 5 == 0) {
+    firstOne.move();
+  }
+
+
+  if ((firstOne.isOnFire == true) && (firstOne.moveHasBeenRandomized == false)) {
+    firstOne.randomizeMove();
+    firstOne.moveHasBeenRandomized = true;
+  }
+
+  if (firstOne.isOnFire == true) {
+    if (frameCount % 10 == 0) {
+      firstOne.addAccel();
+    }
+  }
 }
 
 void makeBackground () {
