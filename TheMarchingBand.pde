@@ -3,17 +3,25 @@ Programming 1
  Object Oriented Game: The Marching Band
  Nathan Khuu
  */
+ 
+ BandMember firstOne;
 
 void setup () {
   size (400, 400);
   frameRate(60);
   rectMode(CENTER);
+  
+  firstOne = new BandMember (100,200);
 }
 
 void draw () {
   background(255);
   makeBackground ();
   makeDude ();
+  
+  firstOne.display();
+  firstOne.move();
+  
 }
 
 void makeBackground () {
