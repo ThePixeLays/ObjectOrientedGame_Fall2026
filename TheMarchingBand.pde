@@ -86,3 +86,11 @@ void mousePressed () {
   }
   
 }
+
+void keyPressed () {
+  if (key == ' ') {
+    for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    entireBand[Loop].resetSpeed();
+  }
+  }
+}

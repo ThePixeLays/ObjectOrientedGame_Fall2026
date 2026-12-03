@@ -36,4 +36,12 @@ class BandMember {
     velo.x = random (-2, 2);
     velo.y = random (-2, 2);
   }
+
+  void resetSpeed () {
+    velo.x = 1;
+    velo.y = 0;
+    accel.x = random (-0.2, 0.2);
+    accel.y = random (-0.2, 0.2);
+    isOnFire = false;
+  }
 }
