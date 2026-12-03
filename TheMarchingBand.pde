@@ -58,7 +58,7 @@ void draw () {
     }
   }
   
-  
+  makeMouseCursor ();
   
 }
 
@@ -90,6 +90,17 @@ void makeDude () {
   ellipse (280, 207, 3, 10);
 }
 
+void makeMouseCursor () {
+  fill (255);
+  stroke(0);
+  strokeWeight(2);
+  
+  rect (mouseX, mouseY - 15, 7, 15);
+  rect (mouseX, mouseY + 15, 7, 15);
+  rect (mouseX - 15, mouseY, 15, 7);
+  rect (mouseX + 15, mouseY, 15, 7);
+}
+
 void mousePressed () {
   molotovs.add(new Molotov());
 }
@@ -102,7 +113,7 @@ void keyPressed () {
     float addX = 0, addY = 0;
     int totalBandMembersAdded = 0;
     
-    //First loop for Y, second Loop for X
+    //Resets emtire band pos
     for (int Loop = 0; Loop < 5; Loop++) {
       for (int Loop2 = 0; Loop2 < 10; Loop2++) {
         entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
