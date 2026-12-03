@@ -5,6 +5,8 @@ Programming 1
  */
 
 BandMember [] entireBand = new BandMember [50];
+ArrayList <Molotov> molotovs = new ArrayList <Molotov>();
+
 
 void setup () {
   size (400, 400);
@@ -29,6 +31,13 @@ void setup () {
 void draw () {
   background(255);
   makeBackground ();
+  
+  for (int Loop = 0; Loop < molotovs.size(); Loop++) {
+    Molotov temp = molotovs.get(Loop);
+    temp.display();
+  }
+  
+  
   makeDude ();
 
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
@@ -48,6 +57,9 @@ void draw () {
       }
     }
   }
+  
+  
+  
 }
 
 void makeBackground () {
@@ -79,9 +91,7 @@ void makeDude () {
 }
 
 void mousePressed () {
-  for (int Loop = 0; Loop < entireBand.length; Loop++) {
-    entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
-  }
+  molotovs.add(new Molotov());
 }
 
 void keyPressed () {
@@ -104,4 +114,10 @@ void keyPressed () {
     }
   }
   
+  if (key == 'f') {
+    for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
+  }
+  }
+
 }

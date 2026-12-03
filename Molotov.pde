@@ -5,11 +5,12 @@ class Molotov {
   
   Molotov () {
     pos = new PVector (mouseX, mouseY);
-    radius = 20;
+    radius = 25;
   }
   
   void display () {
     fill (255, 0, 0, 30);
+    noStroke();
     ellipse (pos.x, pos.y, radius*2, radius*2);
   }
   
