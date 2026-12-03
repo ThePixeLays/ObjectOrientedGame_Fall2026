@@ -24,32 +24,30 @@ void setup () {
     addY += 40;
     addX = 0;
   }
-
 }
 
 void draw () {
   background(255);
   makeBackground ();
   makeDude ();
-  
+
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
-  entireBand[Loop].display();
-  if (frameCount % 5 == 0) {
-    entireBand[Loop].move();
-  }
+    entireBand[Loop].display();
+    if (frameCount % 5 == 0) {
+      entireBand[Loop].move();
+    }
 
-  if ((entireBand[Loop].isOnFire == true) && (entireBand[Loop].moveHasBeenRandomized == false)) {
-    entireBand[Loop].randomizeMove();
-    entireBand[Loop].moveHasBeenRandomized = true;
-  }
+    if ((entireBand[Loop].isOnFire == true) && (entireBand[Loop].moveHasBeenRandomized == false)) {
+      entireBand[Loop].randomizeMove();
+      entireBand[Loop].moveHasBeenRandomized = true;
+    }
 
-  if (entireBand[Loop].isOnFire == true) {
-    if (frameCount % 10 == 0) {
-      entireBand[Loop].addAccel();
+    if (entireBand[Loop].isOnFire == true) {
+      if (frameCount % 10 == 0) {
+        entireBand[Loop].addAccel();
+      }
     }
   }
-  }
-
 }
 
 void makeBackground () {
@@ -84,13 +82,26 @@ void mousePressed () {
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
     entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
   }
-  
 }
 
 void keyPressed () {
   if (key == ' ') {
     for (int Loop = 0; Loop < entireBand.length; Loop++) {
-    entireBand[Loop].resetSpeed();
+      entireBand[Loop].resetSpeed();
+    }
+    float addX = 0, addY = 0;
+    int totalBandMembersAdded = 0;
+    
+    //First loop for Y, second Loop for X
+    for (int Loop = 0; Loop < 5; Loop++) {
+      for (int Loop2 = 0; Loop2 < 10; Loop2++) {
+        entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
+        totalBandMembersAdded += 1;
+        addX -= 35;
+      }
+      addY += 40;
+      addX = 0;
+    }
   }
-  }
+  
 }
