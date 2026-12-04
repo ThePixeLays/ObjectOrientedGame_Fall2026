@@ -6,6 +6,9 @@ Programming 1
 
 BandMember [] entireBand = new BandMember [50];
 ArrayList <Molotov> molotovs = new ArrayList <Molotov>();
+import processing.sound.*;
+
+SoundFile bandMusic;
 
 
 void setup () {
@@ -26,6 +29,8 @@ void setup () {
     addY += 40;
     addX = 0;
   }
+  
+  bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
 }
 
 void draw () {
