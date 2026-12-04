@@ -31,6 +31,7 @@ void setup () {
   }
   
   bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
+  bandMusic.loop();
 }
 
 void draw () {
@@ -152,5 +153,9 @@ void keyPressed () {
     for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
       molotovs.remove(Loop);
     }
+  }
+  
+  if (key == 'm') {
+    bandMusic.stop();
   }
 }
