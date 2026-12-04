@@ -13,7 +13,7 @@ void setup () {
   frameRate(60);
   rectMode(CENTER);
   ellipseMode(CENTER);
-  
+
   float addX = 0, addY = 0;
   int totalBandMembersAdded = 0;
   //First loop for Y, second Loop for X
@@ -31,13 +31,14 @@ void setup () {
 void draw () {
   background(255);
   makeBackground ();
-  
+  checkHitboxes ();
+
   for (int Loop = 0; Loop < molotovs.size(); Loop++) {
     Molotov temp = molotovs.get(Loop);
     temp.display();
   }
-  
-  
+
+
   makeDude ();
 
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
@@ -57,9 +58,8 @@ void draw () {
       }
     }
   }
-  
+
   makeMouseCursor ();
-  
 }
 
 void makeBackground () {
@@ -94,11 +94,23 @@ void makeMouseCursor () {
   fill (255);
   stroke(0);
   strokeWeight(2);
-  
+
   rect (mouseX, mouseY - 15, 7, 15);
   rect (mouseX, mouseY + 15, 7, 15);
   rect (mouseX - 15, mouseY, 15, 7);
   rect (mouseX + 15, mouseY, 15, 7);
+}
+
+void checkHitboxes () {
+  for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    for (int Loop2 = molotovs.size() - 1; Loop2 >= 0; Loop2--) {
+      Molotov temp = molotovs.get(Loop2);
+      if (dist (entireBand[Loop].pos.x, entireBand[Loop].pos.y, temp.pos.x, temp.pos.y) <=
+        entireBand[Loop].radius + temp.radius - 10) {
+        entireBand[Loop].isOnFire = true;
+      }
+    }
+  }
 }
 
 void mousePressed () {
@@ -112,7 +124,7 @@ void keyPressed () {
     }
     float addX = 0, addY = 0;
     int totalBandMembersAdded = 0;
-    
+
     //Resets emtire band pos
     for (int Loop = 0; Loop < 5; Loop++) {
       for (int Loop2 = 0; Loop2 < 10; Loop2++) {
@@ -124,17 +136,16 @@ void keyPressed () {
       addX = 0;
     }
   }
-  
+
   if (key == 'f') {
     for (int Loop = 0; Loop < entireBand.length; Loop++) {
-    entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
-  }
-  }
-  
-  if (key == 'r') {
-    for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
-     molotovs.remove(Loop);
-  }
+      entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
+    }
   }
 
+  if (key == 'r') {
+    for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
+      molotovs.remove(Loop);
+    }
+  }
 }
