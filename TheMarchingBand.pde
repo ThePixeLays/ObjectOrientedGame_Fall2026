@@ -130,5 +130,11 @@ void keyPressed () {
     entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
   }
   }
+  
+  if (key == 'r') {
+    for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
+     molotovs.remove(Loop);
+  }
+  }
 
 }
