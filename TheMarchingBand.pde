@@ -41,7 +41,7 @@ void setup () {
 void draw () {
   if (isBandMusicPlaying == true && !bandMusic.isPlaying()) {
     bandMusic.play();
-    isBandMusicPlaying = !isBandMusicPlaying;
+    isBandMusicPlaying = false;
   }
   
   
@@ -176,5 +176,8 @@ void keyPressed () {
   
   if (key == 'm') {
     bandMusic.stop();
+    isBandMusicPlaying = true;
+    screamsOfDeath.stop();
+    isScreamsOfDeathPlaying = false;
   }
 }
