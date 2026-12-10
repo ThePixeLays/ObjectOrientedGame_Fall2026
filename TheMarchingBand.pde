@@ -14,6 +14,8 @@ boolean isBandMusicPlaying = true;
 SoundFile screamsOfDeath;
 boolean isScreamsOfDeathPlaying = false;
 
+boolean isGameActive = true, didPlayerWin = false;
+
 void setup () {
   size (400, 400);
   frameRate(60);
@@ -139,6 +141,7 @@ void checkHitboxes () {
 }
 
 void resetThings () {
+  //Resets movement Pvectors of each member
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
     entireBand[Loop].resetSpeed();
   }
@@ -155,11 +158,13 @@ void resetThings () {
     addY += 40;
     addX = 0;
   }
-
+  
+  //Removes all fires on screen
   for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
     molotovs.remove(Loop);
   }
-
+  
+  //Turns off screams and turns back on band tunes
   bandMusic.stop();
   isBandMusicPlaying = true;
   screamsOfDeath.stop();
@@ -171,6 +176,16 @@ void mousePressed () {
 }
 
 void keyPressed () {
+  
+  if (key == 'r' && isGameActive == false ||
+  key == 'R' && isGameActive == false) {
+    resetThings();
+  }
+  
+  //////////////////////////////////////////////////////////////////
+  //Everything below here was used to test reset functionality of
+  //each challenge element
+  /*
   if (key == ' ') {
     for (int Loop = 0; Loop < entireBand.length; Loop++) {
       entireBand[Loop].resetSpeed();
@@ -212,4 +227,5 @@ void keyPressed () {
   if (key == 'g') {
     resetThings();
   }
+  */
 }
