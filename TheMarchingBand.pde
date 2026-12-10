@@ -17,6 +17,8 @@ boolean isScreamsOfDeathPlaying = false;
 SoundFile winMusic;
 boolean isWinMusicPlaying = false;
 
+SoundFile molotovSmash;
+
 boolean isGameActive = true, didPlayerWin = false;
 float totalBandMembersOnFire = 0;
 
@@ -48,6 +50,7 @@ void setup () {
   screamsOfDeath = new SoundFile
     (this, "freesound_community-crowdpanic-6442.mp3");
   winMusic = new SoundFile (this, "2-12 Results.mp3");
+  molotovSmash = new SoundFile (this, "MolotovCocktail2-Smash01.mp3");
 }
 
 void draw () {
@@ -230,6 +233,7 @@ void resetThings () {
 void mousePressed () {
   if (isGameActive == true) {
    molotovs.add(new Molotov());
+   molotovSmash.play();
   }
 }
 
