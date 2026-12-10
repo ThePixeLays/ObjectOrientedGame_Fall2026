@@ -11,6 +11,9 @@ import processing.sound.*;
 SoundFile bandMusic;
 boolean isBandMusicPlaying = true;
 
+SoundFile screamsOfDeath;
+boolean isScreamsOfDeathPlaying = false;
+
 void setup () {
   size (400, 400);
   frameRate(60);
@@ -31,12 +34,21 @@ void setup () {
   }
   
   bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
+  screamsOfDeath = new SoundFile
+  (this, "freesound_community-crowdpanic-6442.mp3");
 }
 
 void draw () {
-  if (isBandMusicPlaying == true) {
+  if (isBandMusicPlaying == true && !bandMusic.isPlaying()) {
     bandMusic.play();
     isBandMusicPlaying = !isBandMusicPlaying;
+  }
+  
+  
+  //If you want to destroy your speakers remove the second conditon here :)
+  if (isScreamsOfDeathPlaying == true && !screamsOfDeath.isPlaying()) {
+    screamsOfDeath.play();
+    isScreamsOfDeathPlaying = false;
   }
   
   
@@ -120,6 +132,7 @@ void checkHitboxes () {
         entireBand[Loop].radius + temp.radius - 10) {
         entireBand[Loop].isOnFire = true;
         bandMusic.stop();
+        isScreamsOfDeathPlaying = true;
       }
     }
   }
