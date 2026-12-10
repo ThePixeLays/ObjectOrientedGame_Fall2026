@@ -6,7 +6,7 @@ class BandMember {
 
   BandMember (float tempX, float tempY) {
     pos = new PVector (tempX, tempY);
-    velo = new PVector (15, 0);
+    velo = new PVector (1.50, 0);
     accel = new PVector (random (-0.2, 0.2), random (-0.2, 0.2));
     radius = 11;
 
