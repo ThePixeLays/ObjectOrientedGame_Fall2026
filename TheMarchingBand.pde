@@ -14,11 +14,14 @@ boolean isBandMusicPlaying = true;
 SoundFile screamsOfDeath;
 boolean isScreamsOfDeathPlaying = false;
 
+SoundFile winMusic;
+boolean isWinMusicPlaying = false;
+
 boolean isGameActive = true, didPlayerWin = false;
 float totalBandMembersOnFire = 0;
 
-String winMessage = "Win!!",
-  loseMessage = "Lose!";
+String winMessage = "The Band has been cleansed! Press R to play again...",
+  loseMessage = "The Band escaped town! Press R to play again...";
 
 void setup () {
   size (400, 400);
@@ -43,6 +46,7 @@ void setup () {
   bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
   screamsOfDeath = new SoundFile
     (this, "freesound_community-crowdpanic-6442.mp3");
+    winMusic = new SoundFile (this, "2-12 Results.mp3");
 }
 
 void draw () {
@@ -59,20 +63,23 @@ void draw () {
 
   background(255);
   checkIfGameOver ();
-
-  if (isGameActive == true) {
-    makeBackground ();
-    checkHitboxes ();
-
-    for (int Loop = 0; Loop < molotovs.size(); Loop++) {
+  makeBackground ();
+  
+  for (int Loop = 0; Loop < molotovs.size(); Loop++) {
       Molotov temp = molotovs.get(Loop);
       temp.display();
     }
-
+    
     makeDude ();
-
+    
     for (int Loop = 0; Loop < entireBand.length; Loop++) {
       entireBand[Loop].display();
+    }
+  
+  if (isGameActive == true) {
+    checkHitboxes ();
+
+    for (int Loop = 0; Loop < entireBand.length; Loop++) {
       if (frameCount % 5 == 0) {
         entireBand[Loop].move();
       }
@@ -93,14 +100,22 @@ void draw () {
 
   //If game over and player win
   if (isGameActive == false && didPlayerWin == true) {
-    background (255, 0, 0);
+    fill (0, 0, 0, 75);
+    rect (200, 200, 400, 400);
+    fill (0);
     text (winMessage, 80, 200);
+    if (isWinMusicPlaying == false) {
+      winMusic.play();
+      isWinMusicPlaying = true;
+    }
   }
 
   //If game over and player loses
   if (isGameActive == false && didPlayerWin == false) {
-    background (0, 0, 255);
-    text (loseMessage, 80, 200);
+    fill (255, 0, 0, 75);
+    rect (200, 200, 400, 400);
+    fill(0);
+    text (loseMessage, 80, 200, 100, 100);
   }
 }
 
@@ -163,12 +178,16 @@ void checkIfGameOver () {
       entireBand[Loop].isOnFire == false) {
       didPlayerWin = false;
       isGameActive = false;
+      bandMusic.stop();
     }
     if (entireBand[Loop].isOnFire == true) {
       totalBandMembersOnFire += 1;
       if (totalBandMembersOnFire == 50) {
+        
         didPlayerWin = true;
         isGameActive = false;
+        screamsOfDeath.stop();
+        isScreamsOfDeathPlaying = false;
       }
     } else {
       totalBandMembersOnFire = 0;
@@ -200,11 +219,13 @@ void resetThings () {
     molotovs.remove(Loop);
   }
 
-  //Turns off screams and turns back on band tunes
+  //Turns off screams, turns back on band tunes, and turns off win music
   bandMusic.stop();
   isBandMusicPlaying = true;
   screamsOfDeath.stop();
   isScreamsOfDeathPlaying = false;
+  winMusic.stop();
+  isWinMusicPlaying = false;
 }
 
 void mousePressed () {
