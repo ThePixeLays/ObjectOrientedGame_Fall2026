@@ -9,7 +9,7 @@ ArrayList <Molotov> molotovs = new ArrayList <Molotov>();
 import processing.sound.*;
 
 SoundFile bandMusic;
-
+boolean isBandMusicPlaying = true;
 
 void setup () {
   size (400, 400);
@@ -22,7 +22,7 @@ void setup () {
   //First loop for Y, second Loop for X
   for (int Loop = 0; Loop < 5; Loop++) {
     for (int Loop2 = 0; Loop2 < 10; Loop2++) {
-      entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
+      entireBand [totalBandMembersAdded] = new BandMember(80 + addX, 120 + addY);
       totalBandMembersAdded += 1;
       addX -= 35;
     }
@@ -31,10 +31,15 @@ void setup () {
   }
   
   bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
-  bandMusic.loop();
 }
 
 void draw () {
+  if (isBandMusicPlaying == true) {
+    bandMusic.play();
+    isBandMusicPlaying = !isBandMusicPlaying;
+  }
+  
+  
   background(255);
   makeBackground ();
   checkHitboxes ();
@@ -114,6 +119,7 @@ void checkHitboxes () {
       if (dist (entireBand[Loop].pos.x, entireBand[Loop].pos.y, temp.pos.x, temp.pos.y) <=
         entireBand[Loop].radius + temp.radius - 10) {
         entireBand[Loop].isOnFire = true;
+        bandMusic.stop();
       }
     }
   }
