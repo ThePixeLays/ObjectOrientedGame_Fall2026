@@ -17,7 +17,8 @@ boolean isScreamsOfDeathPlaying = false;
 SoundFile winMusic;
 boolean isWinMusicPlaying = false;
 
-SoundFile molotovSmash;
+SoundFile molotovSmash, fireCrackle;
+boolean isFireCracklePlaying = false;
 
 boolean isGameActive = true, didPlayerWin = false;
 float totalBandMembersOnFire = 0;
@@ -51,6 +52,7 @@ void setup () {
     (this, "freesound_community-crowdpanic-6442.mp3");
   winMusic = new SoundFile (this, "2-12 Results.mp3");
   molotovSmash = new SoundFile (this, "MolotovCocktail2-Smash01.mp3");
+  fireCrackle = new SoundFile (this, "MolotovCocktail-FireCrackle04.mp3");
 }
 
 void draw () {
@@ -184,6 +186,7 @@ void checkIfGameOver () {
       isGameActive = false;
       bandMusic.stop();
       screamsOfDeath.stop();
+      fireCrackle.stop();
       isScreamsOfDeathPlaying = false;
     }
     if (entireBand[Loop].isOnFire == true) {
@@ -193,6 +196,7 @@ void checkIfGameOver () {
         didPlayerWin = true;
         isGameActive = false;
         screamsOfDeath.stop();
+        fireCrackle.stop();
         isScreamsOfDeathPlaying = false;
       }
     } else {
@@ -228,12 +232,19 @@ void resetThings () {
   isScreamsOfDeathPlaying = false;
   winMusic.stop();
   isWinMusicPlaying = false;
+  fireCrackle.stop();
+  isFireCracklePlaying = false;
 }
 
 void mousePressed () {
   if (isGameActive == true) {
    molotovs.add(new Molotov());
    molotovSmash.play();
+   if (isFireCracklePlaying == false) {
+     fireCrackle.loop();
+     isFireCracklePlaying = true;
+   }
+   
   }
 }
 
