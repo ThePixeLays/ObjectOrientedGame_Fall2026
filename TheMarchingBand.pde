@@ -32,10 +32,10 @@ void setup () {
     addY += 40;
     addX = 0;
   }
-  
+
   bandMusic = new SoundFile (this, "1-07. Stars And Stripes.mp3");
   screamsOfDeath = new SoundFile
-  (this, "freesound_community-crowdpanic-6442.mp3");
+    (this, "freesound_community-crowdpanic-6442.mp3");
 }
 
 void draw () {
@@ -43,15 +43,15 @@ void draw () {
     bandMusic.play();
     isBandMusicPlaying = false;
   }
-  
-  
+
+
   //If you want to destroy your speakers remove the second conditon here :)
   if (isScreamsOfDeathPlaying == true && !screamsOfDeath.isPlaying()) {
     screamsOfDeath.play();
     isScreamsOfDeathPlaying = false;
   }
-  
-  
+
+
   background(255);
   makeBackground ();
   checkHitboxes ();
@@ -138,6 +138,34 @@ void checkHitboxes () {
   }
 }
 
+void resetThings () {
+  for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    entireBand[Loop].resetSpeed();
+  }
+  float addX = 0, addY = 0;
+  int totalBandMembersAdded = 0;
+
+  //Resets emtire band pos
+  for (int Loop = 0; Loop < 5; Loop++) {
+    for (int Loop2 = 0; Loop2 < 10; Loop2++) {
+      entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
+      totalBandMembersAdded += 1;
+      addX -= 35;
+    }
+    addY += 40;
+    addX = 0;
+  }
+
+  for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
+    molotovs.remove(Loop);
+  }
+
+  bandMusic.stop();
+  isBandMusicPlaying = true;
+  screamsOfDeath.stop();
+  isScreamsOfDeathPlaying = false;
+}
+
 void mousePressed () {
   molotovs.add(new Molotov());
 }
@@ -173,11 +201,15 @@ void keyPressed () {
       molotovs.remove(Loop);
     }
   }
-  
+
   if (key == 'm') {
     bandMusic.stop();
     isBandMusicPlaying = true;
     screamsOfDeath.stop();
     isScreamsOfDeathPlaying = false;
+  }
+  
+  if (key == 'g') {
+    resetThings();
   }
 }
