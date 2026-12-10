@@ -24,7 +24,7 @@ boolean isGameActive = true, didPlayerWin = false;
 float totalBandMembersOnFire = 0;
 
 SoundFile dudeVictoryLine1, dudeVictoryLine2, dudeVictoryLine3,
-dudeVictoryLine4;
+dudeVictoryLine4, dudeDeathLine;
 float dudeVoiceChoice, dudeVoiceTimer = 0;
 boolean didDudeSayStuff = false;
 
@@ -62,6 +62,7 @@ void setup () {
   dudeVictoryLine2 = new SoundFile (this, "Dude-A-Impressed2.mp3");
   dudeVictoryLine3 = new SoundFile (this, "Dude-A-HowItsDone1.mp3");
   dudeVictoryLine4 = new SoundFile (this, "Dude-RegretNothing02.mp3");
+  dudeDeathLine = new SoundFile (this, "Dude-DeathGroan03.mp3");
 }
 
 void draw () {
@@ -150,7 +151,13 @@ void draw () {
     rect (200, 200, 400, 400);
     fill(255);
     text (loseMessage, 200, 400, 300, 150);
+    dudeVoiceTimer += 1;
+    if (dudeVoiceTimer == 20 && didDudeSayStuff == false) {
+      dudeDeathLine.play();
+      dudeVoiceTimer = 0;
+      didDudeSayStuff = true;
   }
+}
 }
 
 void makeBackground () {
@@ -263,6 +270,7 @@ void resetThings () {
   fireCrackle.stop();
   isFireCracklePlaying = false;
   didDudeSayStuff = false;
+  dudeVoiceTimer = 0;
 }
 
 void mousePressed () {
