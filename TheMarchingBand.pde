@@ -23,6 +23,11 @@ boolean isFireCracklePlaying = false;
 boolean isGameActive = true, didPlayerWin = false;
 float totalBandMembersOnFire = 0;
 
+SoundFile dudeVictoryLine1, dudeVictoryLine2, dudeVictoryLine3,
+dudeVictoryLine4;
+float dudeVoiceChoice, dudeVoiceTimer = 0;
+boolean didDudeSayStuff = false;
+
 String winMessage = "The Band has been cleansed! Press R to play again...",
   loseMessage = "The Band escaped town! Press R to try again...";
 
@@ -53,6 +58,10 @@ void setup () {
   winMusic = new SoundFile (this, "2-12 Results.mp3");
   molotovSmash = new SoundFile (this, "MolotovCocktail2-Smash01.mp3");
   fireCrackle = new SoundFile (this, "MolotovCocktail-FireCrackle04.mp3");
+  dudeVictoryLine1 = new SoundFile (this, "Dude-Perfect-Perfect1.mp3");
+  dudeVictoryLine2 = new SoundFile (this, "Dude-A-Impressed2.mp3");
+  dudeVictoryLine3 = new SoundFile (this, "Dude-A-HowItsDone1.mp3");
+  dudeVictoryLine4 = new SoundFile (this, "Dude-RegretNothing02.mp3");
 }
 
 void draw () {
@@ -110,10 +119,29 @@ void draw () {
     rect (200, 200, 400, 400);
     fill (0);
     text (winMessage, 200, 400, 350, 150);
+    dudeVoiceTimer += 1;
     if (isWinMusicPlaying == false) {
       winMusic.play();
       isWinMusicPlaying = true;
+      dudeVoiceChoice = random (0,4);
     }
+    dudeVoiceTimer += 1;
+    if (dudeVoiceTimer == 120 && didDudeSayStuff == false) {
+      if (dudeVoiceChoice > 0 && dudeVoiceChoice < 1) {
+        dudeVictoryLine1.play();
+      }
+      if (dudeVoiceChoice > 1 && dudeVoiceChoice < 2) {
+        dudeVictoryLine2.play();
+      }
+      if (dudeVoiceChoice > 2 && dudeVoiceChoice < 3) {
+        dudeVictoryLine3.play();
+      }
+      if (dudeVoiceChoice > 3 && dudeVoiceChoice < 4) {
+        dudeVictoryLine4.play();
+      }
+        dudeVoiceTimer = 0;
+        didDudeSayStuff = true;
+      }
   }
 
   //If game over and player loses
@@ -234,17 +262,17 @@ void resetThings () {
   isWinMusicPlaying = false;
   fireCrackle.stop();
   isFireCracklePlaying = false;
+  didDudeSayStuff = false;
 }
 
 void mousePressed () {
   if (isGameActive == true) {
-   molotovs.add(new Molotov());
-   molotovSmash.play();
-   if (isFireCracklePlaying == false) {
-     fireCrackle.loop();
-     isFireCracklePlaying = true;
-   }
-   
+    molotovs.add(new Molotov());
+    molotovSmash.play();
+    if (isFireCracklePlaying == false) {
+      fireCrackle.loop();
+      isFireCracklePlaying = true;
+    }
   }
 }
 
