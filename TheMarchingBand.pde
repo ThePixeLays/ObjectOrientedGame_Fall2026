@@ -15,12 +15,17 @@ SoundFile screamsOfDeath;
 boolean isScreamsOfDeathPlaying = false;
 
 boolean isGameActive = true, didPlayerWin = false;
+float totalBandMembersOnFire = 0;
+
+String winMessage = "Win!!",
+  loseMessage = "Lose!";
 
 void setup () {
   size (400, 400);
   frameRate(60);
   rectMode(CENTER);
   ellipseMode(CENTER);
+  textSize(24);
 
   float addX = 0, addY = 0;
   int totalBandMembersAdded = 0;
@@ -46,45 +51,57 @@ void draw () {
     isBandMusicPlaying = false;
   }
 
-
   //If you want to destroy your speakers remove the second conditon here :)
   if (isScreamsOfDeathPlaying == true && !screamsOfDeath.isPlaying()) {
     screamsOfDeath.play();
     isScreamsOfDeathPlaying = false;
   }
 
-
   background(255);
-  makeBackground ();
-  checkHitboxes ();
+  checkIfGameOver ();
 
-  for (int Loop = 0; Loop < molotovs.size(); Loop++) {
-    Molotov temp = molotovs.get(Loop);
-    temp.display();
-  }
+  if (isGameActive == true) {
+    makeBackground ();
+    checkHitboxes ();
 
-
-  makeDude ();
-
-  for (int Loop = 0; Loop < entireBand.length; Loop++) {
-    entireBand[Loop].display();
-    if (frameCount % 5 == 0) {
-      entireBand[Loop].move();
+    for (int Loop = 0; Loop < molotovs.size(); Loop++) {
+      Molotov temp = molotovs.get(Loop);
+      temp.display();
     }
 
-    if ((entireBand[Loop].isOnFire == true) && (entireBand[Loop].moveHasBeenRandomized == false)) {
-      entireBand[Loop].randomizeMove();
-      entireBand[Loop].moveHasBeenRandomized = true;
-    }
+    makeDude ();
 
-    if (entireBand[Loop].isOnFire == true) {
-      if (frameCount % 10 == 0) {
-        entireBand[Loop].addAccel();
+    for (int Loop = 0; Loop < entireBand.length; Loop++) {
+      entireBand[Loop].display();
+      if (frameCount % 5 == 0) {
+        entireBand[Loop].move();
+      }
+
+      if ((entireBand[Loop].isOnFire == true) && (entireBand[Loop].moveHasBeenRandomized == false)) {
+        entireBand[Loop].randomizeMove();
+        entireBand[Loop].moveHasBeenRandomized = true;
+      }
+
+      if (entireBand[Loop].isOnFire == true) {
+        if (frameCount % 10 == 0) {
+          entireBand[Loop].addAccel();
+        }
       }
     }
+    makeMouseCursor ();
   }
 
-  makeMouseCursor ();
+  //If game over and player win
+  if (isGameActive == false && didPlayerWin == true) {
+    background (255, 0, 0);
+    text (winMessage, 80, 200);
+  }
+
+  //If game over and player loses
+  if (isGameActive == false && didPlayerWin == false) {
+    background (0, 0, 255);
+    text (loseMessage, 80, 200);
+  }
 }
 
 void makeBackground () {
@@ -140,6 +157,25 @@ void checkHitboxes () {
   }
 }
 
+void checkIfGameOver () {
+  for (int Loop = 0; Loop < entireBand.length; Loop++) {
+    if (entireBand[Loop].pos.x > 355 &&
+      entireBand[Loop].isOnFire == false) {
+      didPlayerWin = false;
+      isGameActive = false;
+    }
+    if (entireBand[Loop].isOnFire == true) {
+      totalBandMembersOnFire += 1;
+      if (totalBandMembersOnFire == 50) {
+        didPlayerWin = true;
+        isGameActive = false;
+      }
+    } else {
+      totalBandMembersOnFire = 0;
+    }
+  }
+}
+
 void resetThings () {
   //Resets movement Pvectors of each member
   for (int Loop = 0; Loop < entireBand.length; Loop++) {
@@ -158,12 +194,12 @@ void resetThings () {
     addY += 40;
     addX = 0;
   }
-  
+
   //Removes all fires on screen
   for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
     molotovs.remove(Loop);
   }
-  
+
   //Turns off screams and turns back on band tunes
   bandMusic.stop();
   isBandMusicPlaying = true;
@@ -176,56 +212,57 @@ void mousePressed () {
 }
 
 void keyPressed () {
-  
+
   if (key == 'r' && isGameActive == false ||
-  key == 'R' && isGameActive == false) {
+    key == 'R' && isGameActive == false) {
     resetThings();
+    isGameActive = true;
   }
-  
+
   //////////////////////////////////////////////////////////////////
   //Everything below here was used to test reset functionality of
   //each challenge element
   /*
   if (key == ' ') {
-    for (int Loop = 0; Loop < entireBand.length; Loop++) {
-      entireBand[Loop].resetSpeed();
-    }
-    float addX = 0, addY = 0;
-    int totalBandMembersAdded = 0;
-
-    //Resets emtire band pos
-    for (int Loop = 0; Loop < 5; Loop++) {
-      for (int Loop2 = 0; Loop2 < 10; Loop2++) {
-        entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
-        totalBandMembersAdded += 1;
-        addX -= 35;
-      }
-      addY += 40;
-      addX = 0;
-    }
-  }
-
-  if (key == 'f') {
-    for (int Loop = 0; Loop < entireBand.length; Loop++) {
-      entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
-    }
-  }
-
-  if (key == 'r') {
-    for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
-      molotovs.remove(Loop);
-    }
-  }
-
-  if (key == 'm') {
-    bandMusic.stop();
-    isBandMusicPlaying = true;
-    screamsOfDeath.stop();
-    isScreamsOfDeathPlaying = false;
-  }
-  
-  if (key == 'g') {
-    resetThings();
-  }
-  */
+   for (int Loop = 0; Loop < entireBand.length; Loop++) {
+   entireBand[Loop].resetSpeed();
+   }
+   float addX = 0, addY = 0;
+   int totalBandMembersAdded = 0;
+   
+   //Resets emtire band pos
+   for (int Loop = 0; Loop < 5; Loop++) {
+   for (int Loop2 = 0; Loop2 < 10; Loop2++) {
+   entireBand [totalBandMembersAdded] = new BandMember(20 + addX, 120 + addY);
+   totalBandMembersAdded += 1;
+   addX -= 35;
+   }
+   addY += 40;
+   addX = 0;
+   }
+   }
+   
+   if (key == 'f') {
+   for (int Loop = 0; Loop < entireBand.length; Loop++) {
+   entireBand[Loop].isOnFire = !entireBand[Loop].isOnFire;
+   }
+   }
+   
+   if (key == 'r') {
+   for (int Loop = molotovs.size() - 1; Loop >= 0; Loop--) {
+   molotovs.remove(Loop);
+   }
+   }
+   
+   if (key == 'm') {
+   bandMusic.stop();
+   isBandMusicPlaying = true;
+   screamsOfDeath.stop();
+   isScreamsOfDeathPlaying = false;
+   }
+   
+   if (key == 'g') {
+   resetThings();
+   }
+   */
 }
