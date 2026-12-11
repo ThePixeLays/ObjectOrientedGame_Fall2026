@@ -14,5 +14,6 @@ class Molotov {
     ellipse (pos.x, pos.y, radius*2, radius*2);
   }
   
-  
+  //Not much here huh?
+  //Think of this as a static hitbox class in its simplicity
 }
